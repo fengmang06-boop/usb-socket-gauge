@@ -24,3 +24,7 @@ For a missing dimension or a housing that fits on paper but fails in a mount, [o
 ## Why these starting limits?
 
 We built this tool while designing [Plinthwire P1](https://plinthwire.comet-mink-8698.chatgpt.site/?utm_source=github&utm_medium=community&utm_campaign=socket_gauge#price), a proposed passive stand that holds a cable you already own. The starting limits are design assumptions, not a USB standard. No samples have been made. If you use a receiver on an extension, [tell us whether $19 plus shipping would make sense](https://plinthwire.comet-mink-8698.chatgpt.site/?utm_source=github&utm_medium=community&utm_campaign=socket_gauge#price). The project page takes feedback only. No checkout or preorders.
+
+## AI disclosure
+
+Codex generated the calculator, measuring card, documentation and automated tests. The tests cover the calculator logic. No physical Steam Frame compatibility or print accuracy test has been performed.
