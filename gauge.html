@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB extension socket measuring card | Plinthwire</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.5 system-ui;color:#222;background:#f7f6f2;margin:0}main{max-width:790px;margin:auto;padding:24px}h1{font-size:clamp(30px,5vw,48px);line-height:1.06;letter-spacing:-.045em}button{background:#202122;color:white;font:inherit;padding:12px 20px;border:0;border-radius:10px;cursor:pointer}a{color:#873619}svg{display:block;width:100%;background:white;margin:22px auto;border-radius:12px}input{font:inherit;border:1px solid #aaa;border-radius:8px;padding:9px;width:100%}form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}output{display:block;font-weight:600}small{display:block;margin-top:12px}@page{margin:10mm;size:auto}@media print{.screen{display:none}main{max-width:none;padding:0}body{background:white}svg{width:172mm;height:162mm;margin:0}h1{font-size:22pt}}</style>
+<main><b>PLINTHWIRE &nbsp; / &nbsp; FREE WORKSHOP TOOL</b>
+<h1>Measure a USB extension socket.</h1>
+<p>Print at actual size, with scaling turned off. Verify the 50 mm line with a ruler. Measure the hard plastic housing only, excluding the flexible tail and exposed metal.</p>
+<div class="screen"><button onclick="window.print()">Print the card</button><small>The screen drawing is scaled to fit. Use only a checked print for measurements.</small></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 162" font-size="4" font-family="sans-serif" role="img" aria-label="50 mm print reference, 1 mm grid, width and thickness templates, cable worksheet">
+<defs><pattern id="small" patternUnits="userSpaceOnUse" width="1" height="1"><path d="M0 1V0H1" stroke="#bbb" stroke-width=".12" fill="none"/></pattern><pattern id="big" patternUnits="userSpaceOnUse" width="5" height="5"><rect width="5" height="5" fill="url(#small)"/><path d="M0 5V0H5" stroke="#777" stroke-width=".2" fill="none"/></pattern></defs>
+<text x="10" y="12">01   CHECK SCALE</text><path d="M10 17v6m0-3h50m0-3v6" stroke="black" stroke-width=".28"/><text x="64" y="21.5">50 mm</text>
+<text x="10" y="35">02   ALIGN TWO EDGES AT ZERO</text>
+<rect x="10" y="45" width="65" height="50" fill="url(#big)" stroke="#333" stroke-width=".2"/>
+<g font-size="3.3"><text x="9" y="43">0</text><text x="18" y="43">10</text><text x="28" y="43">20</text><text x="38" y="43">30</text><text x="48" y="43">40</text><text x="58" y="43">50</text><text x="68" y="43">60</text>
+<text x="4" y="56">10</text><text x="4" y="66">20</text><text x="4" y="76">30</text><text x="4" y="86">40</text><text x="4" y="96">50</text></g>
+<text x="10" y="102">Small squares = 1 mm. Turn for depth.</text>
+<text x="91" y="35">03   END VIEW REFERENCES</text>
+<g fill="none" stroke="#333" stroke-width=".2"><rect x="91" y="45" width="16" height="10"/><rect x="91" y="62" width="19" height="12"/><rect x="91" y="81" width="22" height="14"/></g>
+<text x="119" y="52">16 × 10 mm</text><text x="119" y="70">19 × 12 mm</text><text x="119" y="90">22 × 14 mm</text>
+<text x="10" y="117">04   RECORD YOUR CABLE</text>
+<text x="10" y="129">Model ______________________   Working with receiver?   Yes / No</text>
+<text x="10" y="140">Width ______ mm    Depth ______ mm    Body length ______ mm</text>
+<text x="10" y="151">Tail clearance ______ mm         Cable bends freely?    Yes / No</text></svg>
+<div class="screen"><h2>Check a mount envelope</h2><p>Enter your actual measurements in mm. The starting limits match the proposed P1 strap. Change them to check a different design.</p>
+<form id="gauge"><b>Dimension</b><b>Min</b><b>Max</b></form>
+<output aria-live="polite" id="result"></output>
+<p>This checks dimensions only. Taper, cord stiffness and clearance can still prevent a fit. No measurements leave this page.</p>
+<a id="feedback" href="https://plinthwire.comet-mink-8698.chatgpt.site/?utm_source=github&utm_medium=community&utm_campaign=socket_gauge#price">See the proposed $19 P1 stand and give feedback</a></div></main>
+<script>
+const g=document.getElementById('gauge'),o=document.getElementById('result')
+const fields=['Width','Depth','Length']
+fields.forEach((name,i)=>['measured','min','max'].forEach((v,j)=>{
+ const label=document.createElement('label'),a=document.createElement('input')
+ if(!j)label.innerText=name
+ else label.style.alignSelf='end'
+ a.type='number';a.min='0.1';a.step='any';a.placeholder='mm';a.setAttribute('aria-label',name+' '+v)
+ a.value=['',[16,10,30][i],[22,14,36][i]][j]
+ label.append(a);g.append(label)
+}))
+g.onsubmit=e=>e.preventDefault()
+g.oninput=()=>{
+ const vals=[...g.elements].map(a=>a.valueAsNumber)
+ let over=[]
+ for(let i=0;i<9;i+=3){
+  let [n,min,max]=vals.slice(i,i+3)
+  if(![n,min,max].every(x=>Number.isFinite(x)&&x>0)||max<min){o.value='Enter all positive dimensions and valid limits.';return}
+  if(n<min||n>max)over.push(fields[i/3]+' is '+Math.abs(n-Math.max(min,Math.min(max,n))).toFixed(2)+' mm '+(n<min?'below minimum':'above maximum'))
+ }
+ o.value=over.length?over.join('. '):'Inside your dimensional limits. Check the tail and plug clearance separately.'
+}
+</script></html>
